@@ -1,1 +1,2 @@
-Welcome to the kentico-cloud-docs-web wiki!
+Welcome to the Kentico Cloud Docs documentation.
+
