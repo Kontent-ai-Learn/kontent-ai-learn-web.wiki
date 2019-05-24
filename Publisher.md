@@ -10,7 +10,7 @@ Publisher has been created in order to solve overhead with publishing modular co
 
 * Items in the `Scheduled` workflow step are not published, but all of their inner items are published.
 
-<div style="text-align:center"><img src="https://draftusaeast.blob.core.windows.net/f776396b-6260-0051-a3d2-f273cf0d0879/a6a3f793-70ba-42b1-aec1-a080815ec2f5/OHP%20infrastructure-Publisher.png?sv=2017-07-29&sr=b&sig=BkddfC2X7YptNoZsFsZWT7kFewriOEA9KVDmMvPZqNE%3D&se=2019-05-25T08%3A07%3A19Z&sp=r" /></div>
+<div style="text-align:center"><img src="https://i.ibb.co/wLDkKnP/OHP-infrastructure-Publisher.png" /></div>
 
 ## Specification
 
@@ -30,4 +30,4 @@ The Azure function retrieves all content items of all content types (any item ca
 
 After all inner items are published with success, then the item set to one of the workflow steps is published. Items in `Scheduled` step are published only if the scheduled time is less than 10 minutes away in the future from the current time - this ensures that the item will be processed earlier by the publisher service rather than Kentico Cloud's publishing service (that would result in not published inner items).
 
-If there is any kind of error while publishing content items, e.g. a required element is not filled, a notification is sent to the Customer success Teams channel and the process continues with other content items.
+If there is any kind of error while publishing content items, e.g. a required element is not filled, a notification is sent to the Teams channel, whose URL is specified in the environment variable `Teams.NotificationUrls`, and the process continues with other content items.
