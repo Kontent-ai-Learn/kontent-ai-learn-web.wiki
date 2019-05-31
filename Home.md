@@ -11,7 +11,7 @@ The portal website is server-side rendered and built using NodeJS and its [Expre
 * Bulk publish functionality for Kentico Cloud.
 * API Reference generation.
 
-The backend utilizes microservice architecture and its services are build using Microsoft [Azure Functions](https://azure.microsoft.com/en-us/services/functions/).
+The backend utilizes microservice architecture and its services are built using Microsoft [Azure Functions](https://azure.microsoft.com/en-us/services/functions/).
 
 <div style="text-align:center"><img src="https://i.ibb.co/hF41jt6/OHP-infrastructure-Overview.png" /></div>
 
