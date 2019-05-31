@@ -32,7 +32,7 @@ After receiving a webhook from Kentico Cloud, the service does the following:
 
 ### Output format
 
-```json
+```javascript
 {
     "data": {
         "test": string, (used for testing configuration)
