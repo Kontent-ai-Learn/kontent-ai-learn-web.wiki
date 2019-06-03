@@ -32,5 +32,26 @@ Finally, the **Publisher** function simplifies the process of publishing a non-t
 
 ## Environments
 
-(Environments picture)
+Kentico Cloud Documentation operates on 4 different environments:
 
+### 1. Live Master
+
+Master branches of all services + live (published) data prom Kentico Cloud project. 
+[Live website](https://docs.kenticocloud.com/) runs in this environment as well. 
+
+### 2. Live Dev
+
+Develop branches of all services + live (published) data from Kentico Cloud project.
+This environment is used for [integration tests](https://github.com/Kentico/kentico-cloud-docs-integration-tests) and reviewing new features on the web with live data.
+
+### 3. Preview Master
+
+Master branch of website + [not yet published](https://developer.kenticocloud.com/v1/reference#section-production-vs-preview) data from Kentico Cloud project.
+This environment is used by content writers for previewing changes within content before publishing.
+
+### 4. Preview Dev
+
+Develop branch of website + [not yet published](https://developer.kenticocloud.com/v1/reference#section-production-vs-preview) data from Kentico Cloud project.
+This environment is used by content writers for reviewing new features  new features on the web with testing (not published) data.
+
+<div style="text-align:center"><img src="https://i.ibb.co/YZF0dB3/OHP-infrastructure-Environments.png" /></div>
