@@ -2,7 +2,7 @@
 
 ## Overview
 
-Dispatcher is a microservice responsible for responding to webhooks from [Kentico Cloud](https://app.kenticocloud.com). It does stuff with the webhooks. The service is written in TypeScript as an Azure function.
+Dispatcher is a microservice responsible for handling webhooks from [Kentico Cloud](https://app.kenticocloud.com). It is an Azure function written in Typescript.
 
 Dispatcher serves as a single endpoint of the Documentation portal backend from the view of Kentico Cloud - it filters and distributes webhook messages to the appropriate services. It does that by publishing events to an [Azure Event Grid](https://azure.microsoft.com/en-us/services/event-grid/) topic.
 
