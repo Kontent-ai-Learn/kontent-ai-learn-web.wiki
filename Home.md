@@ -4,11 +4,13 @@
 
 ## Overview
 
-[Kentico Cloud Documentation portal](https://docs.kenticocloud.com/) is a website that describes [Kentico Cloud](https://app.kenticocloud.com/) and provides tutorials for its users.
-The portal website is server-side rendered and built using NodeJS and its [Express framework](https://expressjs.com/). The content of the website is stored in Kentico Cloud itself. Additionally, the website is also supported by a backend that provides: 
+[Kentico Cloud Documentation portal](https://docs.kenticocloud.com/) is a website that describes [Kentico Cloud](https://app.kenticocloud.com/) and provides tutorials for its users. The portal uses Kentico Cloud as a source of its [content](https://github.com/KenticoDocs/cloud-docs-web/wiki/ContentModels).
+
+The portal website is server-side rendered and built using NodeJS and its [Express framework](https://expressjs.com/). The content of the website is stored in Kentico Cloud itself. Additionally, the website is also supported by a backend that provides:
+
 * Search functionality across the website.
 * Ability to fetch code samples from GitHub repository to Kentico Cloud.
-* Bulk publish functionality for Kentico Cloud.
+* Bulk publish and schedule to publish functionality for Kentico Cloud.
 * API Reference generation.
 
 The backend utilizes microservice architecture and its services are built using Microsoft [Azure Functions](https://azure.microsoft.com/en-us/services/functions/).
@@ -17,16 +19,33 @@ The backend utilizes microservice architecture and its services are built using 
 
 ### Backend Architecture
 
-The portal responds instantly to any change of published content in Kentico Cloud. For this reason, it has a [**Dispatcher**](https://github.com/Kentico/kentico-cloud-docs-dispatcher) function
-that receives webhooks from Kentico Cloud. It processes the webhook and then publishes an event to Azure [Event Grid](https://azure.microsoft.com/en-us/services/event-grid/) topic. The topic is consumed by either [Search Service](https://github.com/Kentico/kentico-cloud-docs-search) or an [API Reference Service](https://github.com/Kentico/kentico-cloud-docs-api-reference).
+The portal responds instantly to any change of published content in Kentico Cloud. For this reason, it has a [**Dispatcher**](https://github.com/KenticoDocs/cloud-docs-web/wiki/Dispatcher) function that receives webhooks from Kentico Cloud. It processes the webhook and then publishes an event to Azure [Event Grid](https://azure.microsoft.com/en-us/services/event-grid/) topic. The topic is consumed by both Tutorial Search Service and an API Reference Preprocessor.
 
-The portal uses [Algolia](https://www.algolia.com/)'s search as a service solution for its search functionality. The **Search Service** is thus responsible for indexing the content of the website's tutorials. After receiving an event from Dispatcher, it fetches the relevant content from Kentico Cloud and updates the index accordingly. When a user then searches for a term on the portal, the website communicates directly with Algolia.
+#### Search Functionality
 
-Because the portal contains numerous code samples, it is also integrated with GitHub, where all of the code samples are [stored](https://github.com/Kentico/kentico-cloud-docs-samples). The code samples are being automatically stored in Kentico Cloud as well thanks to [GithubSync](https://github.com/Kentico/kentico-cloud-docs-github-sync) and [CodeSamples Manager](https://github.com/Kentico/kentico-cloud-docs-samples-manager). 
+The portal uses [Algolia](https://www.algolia.com/)'s search as a service solution for its search functionality. When a user searches for a term on the portal, the website communicates directly with Algolia.
 
-**GithubSync** reacts to each commit made to the [code samples repository](https://github.com/Kentico/kentico-cloud-docs-samples). It fetches files affected by the commit from GitHub, and extracts marked code samples. Then, it stores them both to its own local storage and to an [Azure Blob Storage](https://azure.microsoft.com/en-us/services/storage/blobs/). **Code Samples Manager** responds to a new blob file created in the blob storage. It reads the stored code samples and updates the corresponding content items in Kentico Cloud. 
+The [**Tutorial Search Service**](https://github.com/KenticoDocs/cloud-docs-web/wiki/TutorialSearch) is thus responsible for indexing the content of the website's tutorials. After receiving an event from Dispatcher, it fetches the relevant content from Kentico Cloud, splits it into smaller records and saves it to an [Azure Blob storage](https://azure.microsoft.com/en-us/services/storage/blobs/).
 
-Finally, the **Publisher** function simplifies the process of publishing a non-trivial content item. Being triggered every few minutes, it publishes any content item in Kentico Cloud that is in Cascade Publish workflow step, along with all of its linked items and modular content.
+**Reference Search Service** works similarly with the content of the API Reference pages. However, it does not fetch the data directly from Kentico Cloud, but it receives it in a preprocessed format from Reference Preprocessor.
+
+**Index Sync** then responds to a new blob file created in the blob storage - It reads the saved data records and updates the index on Algolia accordingly.
+
+#### GitHub Integration
+
+Because the portal contains numerous code samples, it is also integrated with GitHub, where all of the code samples are [stored](https://github.com/KenticoDocs/cloud-docs-samples). The code samples are being automatically stored in Kentico Cloud as well thanks to GithubSync and CodeSamples Manager.
+
+[**GithubSync**](https://github.com/KenticoDocs/cloud-docs-web/wiki/GitHubSync) reacts to each commit made to the [code samples repository](https://github.com/KenticoDocs/cloud-docs-samples). It fetches files affected by the commit from GitHub, and extracts marked code samples. Then, it stores the content of the files to its own local storage and the samples to an Azure Blob Storage. **Code Samples Manager** responds to a new blob file created in the blob storage. It reads the stored code samples and updates the corresponding content items in Kentico Cloud.
+
+#### Bulk Publishing / Scheduling to Publish
+
+Finally, the [**Publisher**](https://github.com/KenticoDocs/cloud-docs-web/wiki/Publisher) function simplifies the process of publishing (or scheduling to publish) a non-trivial content item. Being triggered every five minutes, it publishes any content item in Kentico Cloud that is in _Cascade Publish_ workflow step, along with all of its linked items and modular content. When an item is in the _Scheduled_ workflow step, the Publisher will set the same step of all of its linked items and modular content as well.
+
+#### API Reference
+
+The **Reference Preprocessor** listens to events sent by the Dispatcher. After receiving an event, it fetches the data relevant to [API Reference model](https://github.com/KenticoDocs/cloud-docs-web/wiki/ContentModels#api-reference-section) from Kentico Cloud. Then it transforms the data to a predefined format and saves it to an Azure Blob.
+
+Just like the Reference Search Service, the **OpenAPI Processor** also reacts to a new blob file created in the blob storage. It constructs a YML file from the data according to the OpenAPI specification version 3. Then it saves the file in a GitHub repository.
 
 <div style="text-align:center"><img src="https://i.ibb.co/555M7vW/OHP-infrastructure-Architecture.png" /></div>
 
@@ -42,7 +61,7 @@ Master branches of all services + live (published) data prom Kentico Cloud proje
 ### 2. Live Dev
 
 Develop branches of all services + live (published) data from Kentico Cloud project.
-This environment is used for [integration tests](https://github.com/Kentico/kentico-cloud-docs-integration-tests) and reviewing new features on the web with live data.
+This environment is used for [integration tests](https://github.com/KenticoDocs/cloud-docs-integration-tests) and reviewing new features on the web with live data.
 
 ### 3. Preview Master
 

@@ -4,7 +4,7 @@
 
 ## Overview
 
-GitHub sync is a microservice responsible for processing code samples stored in GitHub which are displayed on the [Kentico Cloud Docs website](https://docs.kenticocloud.com). The service reacts upon webhooks from GitHub when a code sample is added/modified/removed from the [Kentico Cloud Documentation - Code Samples](https://github.com/Kentico/kentico-cloud-docs-samples) repository. The main responsibility of the service is to extract the samples from GitHub files and store them in the Azure Blob storage so they can be processed by another service - Code Samples Manager, which sends the code samples to Kentico Cloud.
+GitHub sync is a microservice responsible for processing code samples stored in GitHub which are displayed on the [Kentico Cloud Docs website](https://docs.kenticocloud.com). The service reacts upon webhooks from GitHub when a code sample is added/modified/removed from the [Kentico Cloud Documentation - Code Samples](https://github.com/KenticoDocs/cloud-docs-samples) repository. The main responsibility of the service is to extract the samples from GitHub files and store them in the [Azure Blob storage](https://azure.microsoft.com/en-us/services/storage/blobs/) so they can be processed by another service - Code Samples Manager, which sends the [code samples to Kentico Cloud](https://github.com/KenticoDocs/cloud-docs-web/wiki/ContentModels#code-samples).
 <div style="text-align:center"><img src="https://i.ibb.co/Ctq3j57/OHP-infrastructure-Git-Hub-sync.png" /></div>
 
 ## Specification
@@ -25,7 +25,7 @@ The GitHub repository is set to send webhooks to the update endpoint when there 
 
 #### GitHub repository
 
-The process begins when one or more commits are pushed to the [Kentico Cloud Documentation - Code Samples](https://github.com/Kentico/kentico-cloud-docs-samples) repository. All code samples that are meant to be processed by the service need to be in a specific format. The code sample is labeled at the start with a comment consisting of section mark `DocSection: ` followed by an identifier that will be used as a part of a content item's codename in Kentico Cloud. The end of the code sample is marked with a comment consisting of section mark `EndDocSection`. An example code sample in JavaScript can look like this:
+The process begins when one or more commits are pushed to the [Kentico Cloud Documentation - Code Samples](https://github.com/KenticoDocs/cloud-docs-samples) repository. All code samples that are meant to be processed by the service need to be in a specific format. The code sample is labeled at the start with a comment consisting of section mark `DocSection: ` followed by an identifier that will be used as a part of a content item's codename in Kentico Cloud. The end of the code sample is marked with a comment consisting of section mark `EndDocSection`. An example code sample in JavaScript can look like this:
 
 ```javascript
 // DocSection: language_fallbacks_ignore
