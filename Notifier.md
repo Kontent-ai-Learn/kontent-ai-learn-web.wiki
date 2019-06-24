@@ -6,15 +6,15 @@
 
 Notifier is a microservice responsible for sending notifications to the defined Microsoft Teams channels.  It is used by other services of Kentico Cloud Docs (e.g [Publisher](https://github.com/KenticoDocs/cloud-docs-publisher) and [Samples manager](https://github.com/KenticoDocs/cloud-docs-samples-manager)) for notifying about successful or failed run of caller microservice. 
 
-<div style="text-align:center"><img src="https://i.ibb.co/b2HLWBk/Notifier.png" /></div>
+<div style="text-align:center"><img src="https://i.ibb.co/J2c8926/Notifier.png" /></div>
 
 ## Specification
 
 ### Triggers
 
-The service has a single HTTP trigger that accepts both GET and POST requests.
+The service has a single [EventGrid](https://azure.microsoft.com/en-us/services/event-grid/) trigger.
 
-The body of the request should have these properties:
+The data of the event should have these properties:
 * `mode` - one of `error` or `success`
 * `activityTitle` - the value of activity title of the notification in the team's channel
 * `text` - the value of text of the notification in the team's channel
