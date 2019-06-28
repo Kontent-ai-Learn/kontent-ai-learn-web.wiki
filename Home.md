@@ -15,7 +15,7 @@ The portal website is server-side rendered and built using NodeJS and its [Expre
 
 The backend utilizes microservice architecture and its services are built using Microsoft [Azure Functions](https://azure.microsoft.com/en-us/services/functions/).
 
-<div style="text-align:center"><img src="https://i.ibb.co/jG54wNp/diagrams-Overview.png" /></div>
+<div style="text-align:center"><img src="https://i.ibb.co/RPGTyFH/diagrams-Overview.png" /></div>
 
 ### Backend Architecture
 

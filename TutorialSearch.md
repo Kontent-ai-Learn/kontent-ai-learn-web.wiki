@@ -4,9 +4,9 @@
 
 ## Overview
 
-Along with the Indexing Service, Tutorial Search is a microservice responsible for indexing content of the [Kentico Cloud documentation portal](https://docs.kenticocloud.com/) on the [Algolia](https://www.algolia.com/) search engine. It responds to events sent by [Dispatcher](https://github.com/KenticoDocs/cloud-docs-web/wiki/Dispatcher), then it fetches content from Kentico Cloud and returns the content in the form of [Algolia-compatible records](https://www.algolia.com/doc/faq/basics/what-is-a-record/). Finally, it stores the records in an [Azure Blob Storage](https://azure.microsoft.com/en-us/services/storage/blobs/), where the following Indexing Service can access them.
+Along with the [Indexing Service](https://github.com/KenticoDocs/cloud-docs-web/wiki/IndexSync), Tutorial Search is a microservice responsible for indexing content of the [Kentico Cloud documentation portal](https://docs.kenticocloud.com/) on the [Algolia](https://www.algolia.com/) search engine. It responds to events sent by [Dispatcher](https://github.com/KenticoDocs/cloud-docs-web/wiki/Dispatcher), then it fetches content from Kentico Cloud and returns the content in the form of [Algolia-compatible records](https://www.algolia.com/doc/faq/basics/what-is-a-record/). Finally, it stores the records in an [Azure Blob Storage](https://azure.microsoft.com/en-us/services/storage/blobs/), where the following Indexing Service can access them.
 
-<div style="text-align:center"><img src="https://i.ibb.co/JHpgmhv/OHP-infrastructure-Search.png" /></div>
+<div style="text-align:center"><img src="https://i.ibb.co/28bckB0/diagrams-Search.png" /></div>
 
 ## Specification
 
@@ -16,7 +16,7 @@ The service has 2 endpoints which differ in the types of triggers:
 
 #### Initialize
 
-Http trigger accepting either a `GET` or `POST` request. This endpoint serves as a "restart" button - the whole index gets cleared and then repopulated with all of the indexable data from Kentico Cloud project.
+Http trigger accepting either a `GET` or `POST` request. This endpoint serves as a "restart" button - the index of all tutorials get cleared and then repopulated with current data from Kentico Cloud project.
 
 #### Update
 
@@ -24,8 +24,29 @@ Http trigger accepting either a `GET` or `POST` request. This endpoint serves as
 
 ### How it works
 
+In order to understand how are tutorials split into records, read the [introduction to Algolia](https://github.com/KenticoDocs/cloud-docs-web/wiki/Algolia-integration) beforehand.
 
-### Example Output
+#### Records - specification
+
+
+
+#### Content types
+
+As described on the [Content Models page](https://github.com/KenticoDocs/cloud-docs-web/wiki/ContentModels#tutorials-section), Tutorials consist of multiple content items with text elements that are supposed to be searchable:
+
+* **Article** - *Introduction*, *Content* (Rich Text elements), *Title* (Text element)
+* **Scenario** - *Introduction*, *Content* (Rich Text elements), *Title* (Text element)
+* **Content chunk** - *Content* (Rich Text element)
+* **Callout** - *Content* (Rich Text element)
+* **Code sample** - *Code* (Text element)
+
+Tutorial Search therefore provides a way to ...
+
+
+#### Records - algorithm
+
+
+#### Example output
 
 
 #### Configuration for integration tests
