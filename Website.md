@@ -75,3 +75,24 @@ Server-side caching is enabled only for _Master_ environments.
 ### Client-side assets
 Files intended to be used on the client side (images, stylesheets and Javascript files) are stored in the `/public` folder.
 Javascript and CSS files are intended to get built with the use of the [Prepros](https://prepros.io/) utility.
+
+## Contributing
+In the [Readme file](https://github.com/KenticoDocs/cloud-docs-web/blob/master/README.md), there is information on how to set up the project locally.
+
+### Deployment
+To deploy the project, you need to push a commit into the `develop` branch. Make sure to run `npx eslint .` command and resolve all issues found by that command before making the commit.
+The commit triggers a Travis CI build process that runs tests and eslint on the project and deploys it to testing environments that could be found on the following URLs:
+
+[https://kcd-web-preview-dev.azurewebsites.net/](https://kcd-web-preview-dev.azurewebsites.net/)
+[https://kcd-web-live-dev.azurewebsites.net/](https://kcd-web-live-dev.azurewebsites.net/)
+
+To deploy the project to the live environment, a commit has to be made to the `master` branch (usually, the `develop` branch gets merged into the `master` branch).
+
+### Using Prepros
+Prepros is a utility that ensures build process over Javascript and LESS files in the project. To run it on your end:
+1. Download, install and open [Prepros](https://prepros.io/). 
+2. Add the project folder in Prepros by clicking the `+` icon in the bottom left corner of its window.
+3. That should be it. Prepros automatically handles the `prepros-6.config` file in the project root and builds files as intended. In case you need the live reload feature, open the website on the following URL: [http://localhost:7905](http://localhost:7905)
+
+To add/remove LESS files in the final build, in the `/public/css/src` folder there are files that contain includes.
+The same applies to Javascript files, whereas the folder is `/public/js/src`.
