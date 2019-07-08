@@ -7,22 +7,22 @@ The website's goal is to educate users about all the possibilities of Kentico Cl
 It relies on the NodeJS platform hosted on MS Azure. Pages get rendered server-side using [Express](https://expressjs.com/) as a server framework and [Pug](https://pugjs.org/api/getting-started.html) as templating language. The back-end, as well as client-side logic, utilises vanilla Javascript. 
 
 ## Website structure
-The website targets multiple use cases; therefore, it's content is divided into sections.
+The website targets multiple use cases; therefore, its content is divided into sections.
 
 ### Homepage
 A single page that stands for a signpost the navigates visitors to specific pages according to their desired use case. The page consumes content from the `Home` content item in the Kentico Cloud project. 
 
 ## Tutorials
 Purpose of this section is to teach visitors about how to do specific actions in Kentico Cloud in an understandable form and language. This section's structure has 3 levels or 4 levels in a specific case. Specific content types in the Kentico Cloud project represent each of the levels:
-1. `Scenario` - Encapsulates topics and provides an overview.
+1. `[Scenario](https://github.com/KenticoDocs/cloud-docs-web/wiki/ContentModels#scenario)` - Encapsulates topics and provides an overview.
 2. `Topic` - Is just a wrapper for articles.
-3. `Article`  - Provides multimedia content for non-technical tutorials.
+3. `[Article](https://github.com/KenticoDocs/cloud-docs-web/wiki/ContentModels#article)`  - Provides multimedia content for non-technical tutorials.
 
 In the case of 4 levels:
-1. `Scenario` - Encapsulates topics and provides an overview.
+1. `[Scenario](https://github.com/KenticoDocs/cloud-docs-web/wiki/ContentModels#scenario)` - Encapsulates topics and provides an overview.
 2. `Topic` - Is just a wrapper for articles.
 3. `Multiplatform article` - Wraps articles that contain specific content for a specific platform in technical tutorials.
-4. `Article` - Provides multimedia content for a specific platform in technical tutorials.
+4. `[Article](https://github.com/KenticoDocs/cloud-docs-web/wiki/ContentModels#article)` - Provides multimedia content for a specific platform in technical tutorials.
 
 ### API reference
 Currently, a 3rd party solution ensures functionality and hosting for this section. As the solution is not sufficient from a user experience and an editor's perspective, a new API reference is under development. It is going to be based on a customised fork of [Redoc](https://github.com/Redocly/redoc). In the future, the section might be completely custom-developed like the other sections of the website.
@@ -34,7 +34,7 @@ This section provides information on updates in Kentico Cloud APIs. Technically,
 This section provides information on certifications the visitors can get with Kentico Cloud. Visitors can enrol to a certification exam using a form that integrates an [LMS](https://learn.with.kentico.com/). Technically, this section gets rendered the same way as the Tutorials section. The only exception is that instead of the Scenario content type, the `Certification` content type is used.
 
 ## Technical solution
-As the website is a complex project, I find it useful to explain key features and concepts that are behind the curtains.
+Below, there is an explanation of key features and concepts.
 
 ### How a page gets rendered
 Below you can find a simplified explanation of how the program flows on server-side:
