@@ -14,15 +14,15 @@ A single page that stands for a signpost the navigates visitors to specific page
 
 ## Tutorials
 Purpose of this section is to teach visitors about how to do specific actions in Kentico Cloud in an understandable form and language. This section's structure has 3 levels or 4 levels in a specific case. Specific content types in the Kentico Cloud project represent each of the levels:
-1. `[Scenario](https://github.com/KenticoDocs/cloud-docs-web/wiki/ContentModels#scenario)` - Encapsulates topics and provides an overview.
+1. [`Scenario`](https://github.com/KenticoDocs/cloud-docs-web/wiki/ContentModels#scenario) - Encapsulates topics and provides an overview.
 2. `Topic` - Is just a wrapper for articles.
-3. `[Article](https://github.com/KenticoDocs/cloud-docs-web/wiki/ContentModels#article)`  - Provides multimedia content for non-technical tutorials.
+3. [`Article`](https://github.com/KenticoDocs/cloud-docs-web/wiki/ContentModels#article)  - Provides multimedia content for non-technical tutorials.
 
 In the case of 4 levels:
-1. `[Scenario](https://github.com/KenticoDocs/cloud-docs-web/wiki/ContentModels#scenario)` - Encapsulates topics and provides an overview.
+1. [`Scenario`](https://github.com/KenticoDocs/cloud-docs-web/wiki/ContentModels#scenario) - Encapsulates topics and provides an overview.
 2. `Topic` - Is just a wrapper for articles.
 3. `Multiplatform article` - Wraps articles that contain specific content for a specific platform in technical tutorials.
-4. `[Article](https://github.com/KenticoDocs/cloud-docs-web/wiki/ContentModels#article)` - Provides multimedia content for a specific platform in technical tutorials.
+4. [`Article`](https://github.com/KenticoDocs/cloud-docs-web/wiki/ContentModels#article) - Provides multimedia content for a specific platform in technical tutorials.
 
 ### API reference
 Currently, a 3rd party solution ensures functionality and hosting for this section. As the solution is not sufficient from a user experience and an editor's perspective, a new API reference is under development. It is going to be based on a customised fork of [Redoc](https://github.com/Redocly/redoc). In the future, the section might be completely custom-developed like the other sections of the website.
