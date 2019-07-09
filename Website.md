@@ -9,7 +9,7 @@ It relies on the NodeJS platform hosted on MS Azure. Pages get rendered server-s
 ## Overview
 Services the website communicates with.
 
-![Diagram of services the website communicates with](https://i.ibb.co/NS6P9bm/Untitled-Diagram.png)
+![Diagram of services the website communicates with](https://i.ibb.co/LgSwPzB/diagrams-Website-2.png)
 
 ## Website structure
 The website targets multiple use cases; therefore, its content is divided into sections.
