@@ -6,6 +6,11 @@
 The website's goal is to educate users about all the possibilities of Kentico Cloud as a product. It consumes content from Kentico Cloud and Agolia and renders it into a user interface.
 It relies on the NodeJS platform hosted on MS Azure. Pages get rendered server-side using [Express](https://expressjs.com/) as a server framework and [Pug](https://pugjs.org/api/getting-started.html) as templating language. The back-end, as well as client-side logic, utilises vanilla Javascript. 
 
+## Overview
+Services the website communicates with.
+
+![Diagram of services the website communicates with](https://i.ibb.co/NS6P9bm/Untitled-Diagram.png)
+
 ## Website structure
 The website targets multiple use cases; therefore, its content is divided into sections.
 
