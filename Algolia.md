@@ -35,15 +35,17 @@ According to the Algolia's [best practices](https://www.algolia.com/doc/guides/s
 
 ```javascript
 {
-  "content": "Custom elements give you the opportunity to expand your Kentico Cloud project. ...",
+  "content": "Because your application doesn't require any server-side code, you can host it as a collection of static files for free on Surge, Github pages, or a similar service. ...",
   "id": "<GUID>",
-  "title": "Working with sensitive data in custom elements",
-  "heading": "",
-  "codename": "working_with_sensitive_data_in_custom_elements",
-  "order": 1,
-  "platforms": [],
+  "title": "Building your first React app",
+  "heading": "Build and deploy",
+  "codename": "building_your_first_react_app",
+  "order": 32,
+  "platforms": [
+    "react"
+  ],
   "section": "tutorials",
-  "objectID": "working_with_sensitive_data_in_custom_elements_1"
+  "objectID": "building_your_first_react_app_32"
 }
 ```
 
@@ -69,4 +71,4 @@ In order to have the **Index Sync** service and the Search box on the website wo
 * **Searchable attributes:** *title*, *heading*, *content* (in this order starting with the most relevant)
 * **Ranking and Sorting:** *order* as a custom ranking attribute (ascending)
 * **Attributes for faceting:** *codename*, *id*, *section* (as not searchable)
-* **Deduplication and Grouping:** *codename* as an attribute for *distinct*
+* **[Deduplication and Grouping](https://www.algolia.com/doc/guides/managing-results/refine-results/grouping/):** *codename* as an attribute for *distinct*

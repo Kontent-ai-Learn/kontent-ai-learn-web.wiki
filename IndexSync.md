@@ -4,7 +4,7 @@
 
 ## Overview
 
-Index sync is a microservice responsible for keeping the Algolia index up-to-date. The service reacts upon a blob created in the [Azure Blob Storage](https://azure.microsoft.com/en-us/services/storage/blobs/) by either Tutorial search service or API reference service and updates the index adequately.
+Index sync is a microservice responsible for keeping the Algolia index up-to-date. The service reacts upon a blob created in the [Azure Blob Storage](https://azure.microsoft.com/en-us/services/storage/blobs/) by either [Tutorial Search](https://github.com/KenticoDocs/cloud-docs-web/wiki/TutorialSearch) service or Reference Search service and updates the index adequately.
 
 <div style="text-align:center"><img src="https://i.ibb.co/Bs4p4rB/diagrams-Index-Sync-2.png" alt="diagrams-Index-Sync" /></div>
 
@@ -12,7 +12,7 @@ Index sync is a microservice responsible for keeping the Algolia index up-to-dat
 
 ### Triggers
 
-The Index sync service contains of two Azure functions: `kcd-clear-index` with an HTTP trigger and `kcd-index-sync` with an EventGrid event trigger.
+The Index sync service contains two Azure functions: `kcd-clear-index` with an HTTP trigger and `kcd-index-sync` with an EventGrid event trigger.
 
 ##### HTTP - clear index
 

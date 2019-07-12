@@ -20,7 +20,7 @@ Notable elements:
 
 ### Scenario
 
-Describes the top level scenarios within the Tutorials section
+Describes the top level scenarios within the Tutorials section.
 
 Notable elements:
 
