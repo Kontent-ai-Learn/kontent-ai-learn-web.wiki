@@ -114,7 +114,9 @@ Class `ItemRecordsCreator` is responsible for splitting the tutorials into separ
 1. Split the text by `<h2>` tags, extract the headings from the text and save them separately.
 2. Split the text by _content chunk_ labels. Extract and save any labelled h2 heading inside content chunk. Also resolve any labelled _platform_ element as well.
 3. Split the text by inner items (_callout_ and _code sample_). When a labelled h2 heading is encountered, do not save it for records. On this level, the headings are not anchored on the web anymore. Resolve any labelled _platform_ element.
-4. Create a record using the split piece of text, currently saved heading (either from step 1 or 2) and platforms. Utilize _title_, _codename_ and _id_ of the tutorial. Incrementally increase the _order_ attribute.
+4. Having a split piece of text prepared, the service strips HTML tags off it using the [striptags](https://www.npmjs.com/package/striptags) npm package, as those are not intended to be searched upon, nor do we want them to be returned from Algolia. 
+  There is one exception to this rule - when the text corresponds to a _code sample_, it is supposed to keep its HTML tags. That's why the `indexInnerItem` method of `ItemRecordsCreator` does not use call _striptags_.
+5. Create a record using the split piece of text, currently saved heading (either from step 1 or 2) and platforms. Utilize _title_, _codename_ and _id_ of the tutorial. Incrementally increase the _order_ attribute.
 
 ##### 3. Saving to blob storage
 
