@@ -15,7 +15,7 @@ The portal website is server-side rendered and built using NodeJS and its [Expre
 
 The backend utilizes microservice architecture and its services are built using Microsoft [Azure Functions](https://azure.microsoft.com/en-us/services/functions/).
 
-<div style="text-align:center"><img src="https://i.ibb.co/RPGTyFH/diagrams-Overview.png" /></div>
+<div style="text-align:center"><img src="./images/overview.svg" /></div>
 
 ### Backend Architecture
 
@@ -47,7 +47,7 @@ The **Reference Preprocessor** listens to events sent by the Dispatcher. After r
 
 Just like the Reference Search Service, the **OpenAPI Processor** also reacts to a new blob file created in the blob storage. It constructs a YML file from the data according to the OpenAPI specification version 3. Then it saves the file in a GitHub repository.
 
-<div style="text-align:center"><img src="https://i.ibb.co/555M7vW/OHP-infrastructure-Architecture.png" /></div>
+<div style="text-align:center"><img src="./images/architecture.svg" /></div>
 
 ## Environments
 
@@ -73,4 +73,4 @@ This environment is used by content writers for previewing changes within conten
 Develop branch of website + [not yet published](https://developer.kenticocloud.com/v1/reference#section-production-vs-preview) data from Kentico Cloud project.
 This environment is used by content writers for reviewing new features  new features on the web with testing (not published) data.
 
-<div style="text-align:center"><img src="https://i.ibb.co/YZF0dB3/OHP-infrastructure-Environments.png" /></div>
+<div style="text-align:center"><img src="./images/environments.svg" /></div>

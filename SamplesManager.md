@@ -8,8 +8,7 @@ Samples manager is a microservice responsible for storing content items (Code sa
 
 Samples manager has been created in order to handle synchronization between GitHub code and code sample items in [Kentico Cloud](https://app.kenticocloud.com). It consumes data prepared by [GitHub sync](https://github.com/KenticoDocs/cloud-docs-web/wiki/GitHubSync) which extract the samples from GitHub files and store them in the [Azure Blob Storage](https://azure.microsoft.com/en-us/services/storage/blobs/). Samples manager responds to changes in the [Azure Blob Storage](https://azure.microsoft.com/en-us/services/storage/blobs/) and then updates content items in [Kentico Cloud](https://app.kenticocloud.com) project accordingly.
 
-
-<div style="text-align:center"><img src="https://i.postimg.cc/bvgrcZzg/samples-manager.png"/></div>
+<div style="text-align:center"><img src="./images/samples-manager.svg"/></div>
 
 ## Specification
 

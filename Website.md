@@ -12,7 +12,7 @@ The website relies on the NodeJS platform hosted on Microsoft Azure. Pages are r
 
 Services the website communicates with.
 
-![Diagram of services the website communicates with](https://i.ibb.co/LgSwPzB/diagrams-Website-2.png)
+![Diagram of services the website communicates with](./images/website.svg)
 
 ## Website structure
 

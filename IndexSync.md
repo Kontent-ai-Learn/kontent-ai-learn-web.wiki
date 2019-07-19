@@ -6,7 +6,7 @@
 
 Index sync is a microservice responsible for keeping the Algolia index up-to-date. The service reacts upon a blob created in the [Azure Blob Storage](https://azure.microsoft.com/en-us/services/storage/blobs/) by either [Tutorial Search](https://github.com/KenticoDocs/cloud-docs-web/wiki/TutorialSearch) service or Reference Search service and updates the index adequately.
 
-<div style="text-align:center"><img src="https://i.ibb.co/Bs4p4rB/diagrams-Index-Sync-2.png" alt="diagrams-Index-Sync" /></div>
+<div style="text-align:center"><img src="./images/index-sync.svg" alt="diagrams-Index-Sync" /></div>
 
 ## Specification
 

@@ -6,7 +6,7 @@
 
 Notifier is a microservice responsible for sending notifications to the defined Microsoft Teams channels.  It is used by other services of Kentico Cloud Docs (e.g [Publisher](https://github.com/KenticoDocs/cloud-docs-publisher) and [Samples manager](https://github.com/KenticoDocs/cloud-docs-samples-manager)) for notifying about successful or failed run of caller microservice. 
 
-<div style="text-align:center"><img src="https://i.ibb.co/J2c8926/Notifier.png" /></div>
+<div style="text-align:center"><img src="./images/notifier.svg" /></div>
 
 ## Specification
 

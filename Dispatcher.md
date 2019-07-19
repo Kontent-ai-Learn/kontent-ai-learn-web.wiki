@@ -6,7 +6,7 @@ Dispatcher is a microservice responsible for handling webhooks from [Kentico Clo
 
 Dispatcher serves as a single endpoint of the Documentation portal backend from the view of Kentico Cloud - it filters and distributes webhook messages to the appropriate services. It does that by publishing events to an [Azure Event Grid](https://azure.microsoft.com/en-us/services/event-grid/) topic.
 
-<div style="text-align:center"><img src="https://draftusaeast.blob.core.windows.net/f776396b-6260-0051-a3d2-f273cf0d0879/1643a740-633c-4e3c-abbc-11588419108d/OHP%20infrastructure-Dispatcher.png?sv=2017-07-29&sr=b&sig=%2FMvY7d5xTFPz0JwN63aFp9envQAY4mlei%2Bk%2FTsa9F3M%3D&se=2019-06-01T07%3A28%3A28Z&sp=r" /></div>
+<div style="text-align:center"><img src="./images/dispatcher.svg" /></div>
 
 ## Specification
 
