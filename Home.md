@@ -61,7 +61,7 @@ Master branches of all services + live (published) data prom Kentico Cloud proje
 ### 2. Live Dev
 
 Develop branches of all services + live (published) data from Kentico Cloud project.
-This environment is used for [integration tests](https://github.com/KenticoDocs/cloud-docs-integration-tests) and reviewing new features on the web with live data.
+This environment is used for reviewing new features on the web with live data.
 
 ### 3. Preview Master
 
@@ -72,5 +72,10 @@ This environment is used by content writers for previewing changes within conten
 
 Develop branch of website + [not yet published](https://developer.kenticocloud.com/v1/reference#section-production-vs-preview) data from Kentico Cloud project.
 This environment is used by content writers for reviewing new features  new features on the web with testing (not published) data.
+
+### 5. Live Dev Tests
+
+Develop branch of website deployed to a seperate web app + Kentico Cloud test project and develop branches of all services (shared with Live Dev environment).
+This environment is used for [integration tests](https://github.com/KenticoDocs/cloud-docs-web/wiki/IntegrationTests).
 
 <div style="text-align:center"><img src="./images/environments.svg" /></div>
