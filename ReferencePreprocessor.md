@@ -1,0 +1,137 @@
+# Kentico Cloud Docs - Reference Preprocessor
+
+## Overview
+
+Reference Preprocessor is a microservice responsible for fetching all the content related to API reference pages on the [documentation portal](https://docs.kenticocloud.com/), and passing it forward using [Azure Blob Storage](https://azure.microsoft.com/en-us/services/storage/blobs/). It is an Azure function written in Typescript.
+
+<div style="text-align:center"><img src="./images/reference-preprocessor.svg"/></div>
+
+## Specification
+
+The service is accessible by its 3 Azure function endpoints.
+
+### Triggers
+
+#### Initialize
+
+HTTP trigger that accepts `GET` request. Makes the service fetch and process all the published content related to API Reference.
+
+#### Preview
+
+HTTP trigger that accepts `GET` request. Makes the service fetch and process all preview content related to API Reference.
+
+#### Update
+
+[Event grid trigger](https://docs.microsoft.com/en-us/azure/azure-functions/functions-bindings-event-grid) similar to the [Tutorial Search's update endpoint](https://github.com/KenticoDocs/cloud-docs-web/wiki/TutorialSearch#update). This trigger allows the service to react to webhooks from Kentico Cloud project, which are being distributed via Dispatcher.
+
+#### Query parameters
+
+* *isTest* - optional, see [Configuration for integration tests](https://github.com/KenticoDocs/cloud-docs-web/wiki/Dispatcher#configuration-for-integration-tests)
+
+### How it works
+
+#### API Reference models
+
+The content of API reference pages on the documentation portal is modelled in Kentico Cloud. The models are created to mirror (to a certain extent) the way that the [OpenAPI specification version 3](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.2.md#openapi-specification) describes REST APIs.
+
+The `shared/models` folder contains all the content types from Kentico Cloud that are related to the API Reference model. Items of _API specification_ content type act as _roots_ in which all the data related to a single API reference page is linked.
+
+#### (0.) Initialize/preview endpoints start
+
+The relevant data is fetched from Kentico Cloud using either the [Secured Delivery API](https://developer.kenticocloud.com/reference#secure-access) or the [Preview API](https://developer.kenticocloud.com/reference#section-production-vs-preview). In this case, each _API specification_ item and all of its children/linked items get fetched.
+
+#### (0.) Update endpoint start
+
+Being subscribed to an event grid topic, the service reacts to any changes of published content on Kentico Cloud project. The forwarded webhook from Kentico Cloud contains the [following information](https://github.com/KenticoDocs/cloud-docs-web/wiki/Dispatcher#example-output):
+
+* _operation_ type (subject)
+* array of affected content items and their _language_, _codename_, and _type_
+
+Unfortunately, when there is a change to some published content item that is being nested in another items, then the webhook specifies only direct "parents" of the changed content item. Therefore, the service has to compute the codenames of all the root API specification_ items that are altered by itself. It fetches all content items from Kentico Cloud project and iteratively traverses them until it finds all the changed root items.
+
+#### 1. Data processing
+
+Starting with some _API specification_ root item, the service's `getProcessedData` method is responsible for processing and resolving all the API Reference content items. The algorithm traverses the whole model and processes all the content items in a unified fashion (see the example blob below):
+
+* **operation** - specifies the triggerred endpoint
+* **zapiSpecificationCodename** - root item codename
+* **items** - contains _information_ about all the items that are linked in the root item or are its children, along with the root item itself:
+  * **key** - _codename_ of the item
+  * _all properties_ of the item, that are processed and simplified as well
+  * _content type_ and _id_ of the item
+
+##### Processing of nontrivial elements (properties)
+
+* _Multiple Choice element_ - array of names of selected options
+* _Linked items element_ - array of codenames of linked items
+* _Taxonomy element_ - array of names of selected terms
+
+#### 2. Saving to blob storage
+
+Finally, the service saves the processed data to an Azure Blob Storage - Each _API specification_ and its linked/child items are stored in a separate blob, which is named by the codename of the root item (with `-preview` suffix in case of preview endpoint).
+
+### Example blob
+
+```javascript
+{
+  "items": {
+    "recommended_items": {
+      "contentType": "zapi__category",
+      "id": "<GUID>",
+      "apiReference": [
+        "Recommendation API"
+      ],
+      "description": "...",
+      "name": "Recommended items",
+      "pathOperations": [
+        "view_recommended_items__get_",
+        "view_recommended_items__post_"
+      ],
+      "url": "recommended-items"
+    },
+    "tracking": {
+      "contentType": "zapi__category",
+      "id": "<GUID>",
+      "apiReference": [
+        "Recommendation API"
+      ],
+      "description": "...",
+      "name": "Tracking",
+      "pathOperations": [
+        "track_a_conversion",
+        "track_a_visit",
+        "track_view_of_portion_of_content"
+      ],
+      "url": "tracking"
+    },
+    "recommendation_api": {
+      "contentType": "zapi_specification",
+      "id": "<GUID>",
+      "apiReference": [
+        "Recommendation API"
+      ],
+      "categories": [
+        "recommended_items",
+        "tracking"
+      ],
+      "contact": [],
+      "description": "<p>The Recommendation API is a secure REST API that provides access to recommendations made by an engine that employs machine learning to improve its accuracy. ...",
+      "license": [],
+      "security": [
+        "bearer_authentication"
+      ],
+      "servers": "",
+      "termsOfService": "",
+      "title": "Recommendation API",
+      "url": "recommendation-api",
+      "version": "1"
+    }
+  },
+  "operation": "PREVIEW",
+  "zapiSpecificationCodename": "recommendation_api"
+}
+```
+
+#### Configuration for integration tests
+
+Receiving an event from Dispatcher with the `"test": "enabled"` attribute makes the service run with an alternative set of environment variables that is used for integration tests.
