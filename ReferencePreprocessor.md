@@ -4,7 +4,7 @@
 
 Reference Preprocessor is a microservice responsible for fetching all the content related to API reference pages on the [documentation portal](https://docs.kenticocloud.com/), and passing it forward using [Azure Blob Storage](https://azure.microsoft.com/en-us/services/storage/blobs/). It is an Azure function written in Typescript.
 
-<div style="text-align:center"><img src="./images/reference-preprocessor.svg"/></div>
+<div style="text-align:center"><img src="./images/reference-preprocessor.png"/></div>
 
 ## Specification
 

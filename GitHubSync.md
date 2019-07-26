@@ -5,7 +5,7 @@
 ## Overview
 
 GitHub sync is a microservice responsible for processing code samples stored in GitHub which are displayed on the [Kentico Cloud Docs website](https://docs.kenticocloud.com). The service reacts upon webhooks from GitHub when a code sample is added/modified/removed from the [Kentico Cloud Documentation - Code Samples](https://github.com/KenticoDocs/cloud-docs-samples) repository. The main responsibility of the service is to extract the samples from GitHub files and store them in the [Azure Blob storage](https://azure.microsoft.com/en-us/services/storage/blobs/) so they can be processed by another service - Code Samples Manager, which sends the [code samples to Kentico Cloud](https://github.com/KenticoDocs/cloud-docs-web/wiki/ContentModels#code-samples).
-<div style="text-align:center"><img src="./images/github-sync.svg" /></div>
+<div style="text-align:center"><img src="./images/github-sync.png" /></div>
 
 ## Specification
 

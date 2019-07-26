@@ -10,7 +10,7 @@ Publisher has been created in order to solve overhead with publishing modular co
 
 * Items in the `Scheduled` workflow step are not published, but all of their inner items are published.
 
-<div style="text-align:center"><img src="./images/publisher.svg" /></div>
+<div style="text-align:center"><img src="./images/publisher.png" /></div>
 
 ## Specification
 

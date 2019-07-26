@@ -6,7 +6,7 @@
 
  The integration tests have been written to verify that the Kentico Cloud documentation portal and its integrations with other services such as Kentico Cloud, Algolia or GitHub work correctly.
 
-<div style="text-align:center"><img src="./images/integration-tests.svg" /></div>
+<div style="text-align:center"><img src="./images/integration-tests.png" /></div>
 
 ## Specification
 
