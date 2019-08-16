@@ -1,11 +1,12 @@
-# Kentico Cloud Docs - GitHub sync
+# Kentico Cloud Docs - GitHub Reader
 
 ![status badge](https://img.shields.io/static/v1.svg?label=WIKI%20PAGE%20STATUS&message=IN%20PROGRESS&color=orange&style=popout&logo=github "Wiki page status")
 
 ## Overview
 
-GitHub sync is a microservice responsible for processing code samples stored in GitHub which are displayed on the [Kentico Cloud Docs website](https://docs.kenticocloud.com). The service reacts upon webhooks from GitHub when a code sample is added/modified/removed from the [Kentico Cloud Documentation - Code Samples](https://github.com/KenticoDocs/cloud-docs-samples) repository. The main responsibility of the service is to extract the samples from GitHub files and store them in the [Azure Blob storage](https://azure.microsoft.com/en-us/services/storage/blobs/) so they can be processed by another service - Code Samples Manager, which sends the [code samples to Kentico Cloud](https://github.com/KenticoDocs/cloud-docs-web/wiki/ContentModels#code-samples).
-<div style="text-align:center"><img src="./images/github-writer.png" /></div>
+GitHub Reader is a microservice responsible for processing code samples stored in GitHub which are displayed on the [Kentico Cloud Docs website](https://docs.kenticocloud.com). The service reacts upon webhooks from GitHub when a code sample is added/modified/removed from the [Kentico Cloud Documentation - Code Samples](https://github.com/KenticoDocs/cloud-docs-samples) repository. The main responsibility of the service is to extract the samples from GitHub files and store them in the [Azure Blob storage](https://azure.microsoft.com/en-us/services/storage/blobs/) so they can be processed by another service - Code Samples Manager, which sends the [code samples to Kentico Cloud](https://github.com/KenticoDocs/cloud-docs-web/wiki/ContentModels#code-samples).
+
+<div style="text-align:center"><img src="./images/github-reader.png" /></div>
 
 ## Specification
 
@@ -19,7 +20,7 @@ The initialize endpoint is designed to get and process all of the code samples f
 
 ###### Update
 
-The GitHub repository is set to send webhooks to the update endpoint when there is a change in the code samples. The GitHub sync service then processes only the files which are included in the webhook's message body.
+The GitHub repository is set to send webhooks to the update endpoint when there is a change in the code samples. The GitHub Reader service then processes only the files which are included in the webhook's message body.
 
 ### How it works
 
@@ -45,9 +46,9 @@ deliveryClient.items()
 
 Any other content outside of the `DocSection` and `EndDocSection` section will be ignored by the GitHub sync service.
 
-#### GitHub sync service
+#### GitHub Reader service
 
-The GitHub sync service receives through the update endpoint the GitHub webhook containing names of the files that were added/modified/removed. The first thing the service does is optimize the list of the files from all the commits that are included in the webhook i.e., when a file is added in the first commit and then removed in the last commit, the service will not process this file, or when a file is added and then modified, the service treats the file as if it was only added. After the filenames are grouped by the operation, each group is processed separately.
+The GitHub Reader service receives through the update endpoint the GitHub webhook containing names of the files that were added/modified/removed. The first thing the service does is optimize the list of the files from all the commits that are included in the webhook i.e., when a file is added in the first commit and then removed in the last commit, the service will not process this file, or when a file is added and then modified, the service treats the file as if it was only added. After the filenames are grouped by the operation, each group is processed separately.
 
 All of the added files are fetched using `GitHubClient`, parsed by `FileParser` which extracts all of the code samples from the file that are marked with the special labels and then a new `CodeFile` entity containing the file path and code samples is stored in the Azure Table storage by the `CodeFileRepository`. This entity is stored in order to keep the history of the file's content, so when there is a commit with modified file, the code samples can be compared and only the ones which changed in the file will be further processed.
 
@@ -63,7 +64,7 @@ Every code sample moreover includes additional information:
 
 When all code samples that were added/modified/deleted are gathered, they are all stored in a single blob to the Azure Blob storage by the `EventDataRepository`. The blob contains the code samples and a property `mode` to indicate which endpoint `initialize` or `update` was triggered and the code samples moreover get additional property `status` that specifies whether the sample was added, modified or deleted. After the blob is stored in the storage, an event in the EventGrid is automatically created and the processing of the samples continues in another Azure function - `CodeSamplesManager`.
 
-Example blob stored by `GitHub sync` and consumed by `CodeSamplesManager`:
+Example blob stored by `GitHub Reader` and consumed by `CodeSamplesManager`:
 
 ```javascript
 {
