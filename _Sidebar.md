@@ -1,6 +1,7 @@
 * [Overview](https://github.com/KenticoDocs/cloud-docs-web/wiki)
 * [Website](https://github.com/KenticoDocs/cloud-docs-web/wiki/Website)
 * [Dispatcher](https://github.com/KenticoDocs/cloud-docs-web/wiki/Dispatcher)
+* [Notifier](https://github.com/KenticoDocs/cloud-docs-web/wiki/Notifier)
 * Search Functionality
   * [Algolia Integration](https://github.com/KenticoDocs/cloud-docs-web/wiki/Algolia)
   * [Tutorial Search](https://github.com/KenticoDocs/cloud-docs-web/wiki/TutorialSearch)
@@ -17,6 +18,5 @@
   * [OpenAPI Github Writer](https://github.com/KenticoDocs/cloud-docs-web/wiki/OpenAPIGithubWriter)
   * [OpenAPI Processor](https://github.com/KenticoDocs/cloud-docs-web/wiki/OpenAPIProcessor)
   * [Blob Provider](https://github.com/KenticoDocs/cloud-docs-web/wiki/BlobProvider)
-* [Notifier](https://github.com/KenticoDocs/cloud-docs-web/wiki/Notifier)
 * [Integration Tests](https://github.com/KenticoDocs/cloud-docs-web/wiki/IntegrationTests)
 * [Content Models](https://github.com/KenticoDocs/cloud-docs-web/wiki/ContentModels)
