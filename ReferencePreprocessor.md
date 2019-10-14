@@ -1,8 +1,8 @@
-# Kentico Cloud Docs - Reference Preprocessor
+# Kentico Kontent Docs - Reference Preprocessor
 
 ## Overview
 
-Reference Preprocessor is a microservice responsible for fetching all the content related to API reference pages on the [documentation portal](https://docs.kenticocloud.com/), and passing it forward using [Azure Blob Storage](https://azure.microsoft.com/en-us/services/storage/blobs/). It is an Azure function written in Typescript.
+Reference Preprocessor is a microservice responsible for fetching all the content related to API reference pages on the [documentation portal](https://docs.kontent.ai/), and passing it forward using [Azure Blob Storage](https://azure.microsoft.com/en-us/services/storage/blobs/). It is an Azure function written in Typescript.
 
 <div style="text-align:center"><img src="./images/reference-preprocessor.png"/></div>
 
@@ -38,7 +38,7 @@ The `shared/models` folder contains all the content types from Kentico Cloud tha
 
 #### (0.) Initialize/preview endpoints start
 
-The relevant data is fetched from Kentico Cloud using either the [Secured Delivery API](https://developer.kenticocloud.com/reference#secure-access) or the [Preview API](https://developer.kenticocloud.com/reference#section-production-vs-preview). In this case, each _API specification_ item and all of its children/linked items get fetched.
+The relevant data is fetched from Kentico Cloud using either the [Secured Delivery API](https://docs.kontent.ai/tutorials/develop-apps/get-content/securing-public-access) or the [Preview API](https://docs.kontent.ai/reference/delivery-api#section/Production-vs.-Preview). In this case, each _API specification_ item and all of its children/linked items get fetched.
 
 #### (0.) Update endpoint start
 

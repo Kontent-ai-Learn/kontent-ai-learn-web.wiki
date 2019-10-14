@@ -1,4 +1,4 @@
-# Kentico Cloud Docs - Algolia Integration
+# Kentico Kontent Docs - Algolia Integration
 
 ![status badge](https://img.shields.io/static/v1.svg?label=WIKI%20PAGE%20STATUS&message=IN%20PROGRESS&color=orange&style=popout&logo=github "Wiki page status")
 
@@ -6,7 +6,7 @@
 
 The portal uses [Algolia](https://www.algolia.com/)'s search as a service solution for its search functionality. When a user searches for a term on the portal, the website communicates directly with Algolia.
 
-This page describes all the nuances of integrating data, that originates in Kentico Cloud with Algolia's own specific data representation. Here are some links that describe the basics:
+This page describes all the nuances of integrating data, that originates in Kentico Kontent with Algolia's own specific data representation. Here are some links that describe the basics:
 
 * [The search bar](https://www.algolia.com/doc/guides/getting-started/how-algolia-works/in-depth/what-does-algolia-do/?language=javascript#the-search-bar) - point of entry for the users.
 * [Formatting and structuring the data](https://www.algolia.com/doc/guides/sending-and-managing-data/prepare-your-data/)
@@ -15,7 +15,7 @@ This page describes all the nuances of integrating data, that originates in Kent
 
 ### Data
 
-In general, Algolia only needs data that can help people find what they need. Basically, these are the only necessary types of data from Kentico Cloud that will be indexed on Algolia's servers:
+In general, Algolia only needs data that can help people find what they need. Basically, these are the only necessary types of data from Kentico Kontent that will be indexed on Algolia's servers:
 
 * *Searchable data* - descriptive content that the users are searching for.
 * *Data to filter records* - metadata for both managing the index itself and sorting the search results.
@@ -56,7 +56,6 @@ According to the Algolia's [best practices](https://www.algolia.com/doc/guides/s
   "content": "Create a new content item based on a specific content type. ...",
   "title": "Content management API v2",
   "heading": "Add a content item",
-  "urlFragment": "#operation/add-a-content-item",
   "codename": "add_item",
   "section": "API",
   "id": "<GUID>",

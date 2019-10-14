@@ -2,7 +2,7 @@
 
 ## Overview
 
-Publisher is a microservice responsible for publishing content items in [Kentico Cloud](https://app.kenticocloud.com), whose content is then visible on the [Kentico Cloud Docs website](https://docs.kenticocloud.com). The service is written in TypeScript as an Azure function with an HTTP trigger and a timer trigger.
+Publisher is a microservice responsible for publishing content items in a [Kentico Kontent](https://app.kontent.ai) project, whose content is then visible on the [Kentico Kontent Docs website](https://docs.kontent.ai). The service is written in TypeScript as an Azure function with an HTTP trigger and a timer trigger.
 
 Publisher has been created in order to solve overhead with publishing modular content of a content item. It searches for items of any content type in specific workflow steps: `Cascade publish` and `Scheduled`.
 

@@ -2,13 +2,13 @@
 
 ![status badge](https://img.shields.io/static/v1.svg?label=WIKI%20PAGE%20STATUS&message=IN%20PROGRESS&color=orange&style=popout&logo=github "Wiki page status")
 
-[Kentico Cloud Documentation portal](https://docs.kenticocloud.com/) is a website that describes [Kentico Cloud](https://app.kenticocloud.com/) and provides tutorials for its users. The portal uses Kentico Cloud as a source of its [content](https://github.com/KenticoDocs/cloud-docs-web/wiki/ContentModels).
+[Kentico Kontent Documentation portal](https://docs.kontent.ai/) is a website that describes [Kentico Cloud](https://app.kontent.ai/) and provides tutorials for its users. The portal uses Kentico Kontent as a source of its [data](https://github.com/KenticoDocs/cloud-docs-web/wiki/ContentModels).
 
-The portal website is server-side rendered and built using NodeJS and its [Express framework](https://expressjs.com/). The content of the website is stored in Kentico Cloud itself. Additionally, the website is also supported by a backend that provides:
+The portal website is server-side rendered and built using NodeJS and its [Express framework](https://expressjs.com/). The content of the website is stored in Kentico Kontent itself. Additionally, the website is also supported by a backend that provides:
 
 * Search functionality across the website.
-* Ability to fetch code samples from GitHub repository to Kentico Cloud.
-* Bulk publish and schedule to publish functionality for Kentico Cloud.
+* Ability to fetch code samples from GitHub repository to Kentico Kontent.
+* Bulk publish and schedule to publish functionality for Kentico Kontent.
 * API Reference generation.
 
 The backend utilizes microservice architecture and its services are built using Microsoft [Azure Functions](https://azure.microsoft.com/en-us/services/functions/).
@@ -63,7 +63,7 @@ Kentico Cloud Documentation operates on 4 different environments:
 
 ### 1. Live Master
 
-Master branches of all services + live (published) data prom Kentico Cloud project. [Live website](https://docs.kenticocloud.com/) runs in this environment as well.
+Master branches of all services + live (published) data from Kentico Kontent project. [Live website](https://docs.kontent.ai/) runs in this environment as well.
 
 ### 2. Live Dev
 
@@ -72,12 +72,12 @@ This environment is used for reviewing new features on the web with live data.
 
 ### 3. Preview Master
 
-Master branch of website + [not yet published](https://developer.kenticocloud.com/v1/reference#section-production-vs-preview) data from Kentico Cloud project.
+Master branch of website + [not yet published](https://docs.kontent.ai/reference/delivery-api#section/Production-vs.-Preview) data from Kentico Cloud project.
 This environment is used by content writers for previewing changes within content before publishing.
 
 ### 4. Preview Dev
 
-Develop branch of website + [not yet published](https://developer.kenticocloud.com/v1/reference#section-production-vs-preview) data from Kentico Cloud project.
+Develop branch of website + [not yet published](https://docs.kontent.ai/reference/delivery-api#section/Production-vs.-Preview) data from Kentico Cloud project.
 This environment is used by content writers for reviewing new features  new features on the web with testing (not published) data.
 
 ### 5. Live Dev Tests

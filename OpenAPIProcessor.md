@@ -4,7 +4,7 @@
 
 ## Overview
 
-OpenAPI Processor is a microservice responsible for creating HTML documents that represent API reference pages on the [documentation portal](https://docs.kenticocloud.com/), and passing them forward using [Azure Blob Storage](https://azure.microsoft.com/en-us/services/storage/blobs/). It is an Azure function written in Typescript.
+OpenAPI Processor is a microservice responsible for creating HTML documents that represent API reference pages on the [documentation portal](https://docs.kontent.ai/), and passing them forward using [Azure Blob Storage](https://azure.microsoft.com/en-us/services/storage/blobs/). It is an Azure function written in Typescript.
 
 <div style="text-align:center"><img src="./images/openapi-processor.png"/></div>
 
