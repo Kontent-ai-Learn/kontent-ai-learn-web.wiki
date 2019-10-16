@@ -1,10 +1,8 @@
-# Kentico Cloud Docs - Index sync
-
-![status badge](https://img.shields.io/static/v1.svg?label=WIKI%20PAGE%20STATUS&message=IN%20PROGRESS&color=orange&style=popout&logo=github "Wiki page status")
+# Kentico Kontent Docs - Index Sync
 
 ## Overview
 
-Index sync is a microservice responsible for keeping the Algolia index up-to-date. The service reacts upon a blob created in the [Azure Blob Storage](https://azure.microsoft.com/en-us/services/storage/blobs/) by either [Tutorial Search](https://github.com/KenticoDocs/cloud-docs-web/wiki/TutorialSearch) service or Reference Search service and updates the index adequately.
+Index Sync is a microservice responsible for keeping the Algolia index up-to-date. The service reacts upon a blob created in the [Azure Blob Storage](https://azure.microsoft.com/en-us/services/storage/blobs/) by either [Tutorial Search](https://github.com/KenticoDocs/kontent-docs-web/wiki/TutorialSearch) service or [API Reference Search](https://github.com/KenticoDocs/kontent-docs-web/wiki/APIReferenceSearch) service and updates the index adequately.
 
 <div style="text-align:center"><img src="./images/index-sync.png" alt="diagrams-Index-Sync" /></div>
 
@@ -24,9 +22,11 @@ The Index sync Azure function is triggered by events in EventGrid which are auto
 
 ### How it works
 
-The clear index function extracts two query parameters: `isTest` and `section`. The `isTest` parameters is included in the query with value `enabled` when the function is supposed to run with test configuration, which is used for the integration tests. The second parameter `section` indicates which part of the index is supposed to be cleared: `tutorials` or `api-reference`.
+In order to understand how this service works, read the [introduction to Algolia](https://github.com/KenticoDocs/kontent-docs-web/wiki/Algolia-integration) beforehand.
 
-The index sync function receives an event which includes information about the blob stored by Tutorial search or API reference search in the Azure Blob Storage. Whether to choose live/test configuration is decided from the container name in which the blob has been stored. The blob containing the records to index is retrieved from an URL that is a part of the EventGrid event. The records may contain special marks that are used on the [Kentico Kontent Docs website](https://docs.kontent.ai/) (e.g. {@icon-light-bulb@}), but they are unwanted in the search index so they are not shown in the search results. That's why all the records are sanitized - stripped of any unwanted marks that may occur in the content or heading.
+The **clear index function** extracts two query parameters: `isTest` and `section`. The `isTest` parameters is included in the query with value `enabled` when the function is supposed to run with test configuration, which is used for the integration tests. The second parameter `section` indicates which part of the index is supposed to be cleared: `tutorials` or `API`.
+
+The **index sync function** receives an event which includes information about the blob stored by Tutorial search or API reference search in the Azure Blob Storage. Whether to choose live/test configuration is decided from the container name in which the blob has been stored. The blob containing the records to index is retrieved from an URL that is a part of the EventGrid event. The records may contain special marks that are used on the [Kentico Kontent Docs website](https://docs.kontent.ai/) (e.g. {@icon-light-bulb@}), but they are unwanted in the search index so they are not shown in the search results. That's why all the records are sanitized - stripped of any unwanted marks that may occur in the content or heading.
 
 There are 3 cases that may occur:
 

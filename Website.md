@@ -1,10 +1,10 @@
-# Kentico Cloud Docs - Website
+# Kentico Kontent Docs - Website
 
 ![status badge](https://img.shields.io/static/v1.svg?label=WIKI%20PAGE%20STATUS&message=IN%20PROGRESS&color=orange&style=popout&logo=github "Wiki page status")
 
 ## Overview
 
-The website's goal is to educate users about all the possibilities of Kentico Cloud as a product. The website consumes content from Kentico Cloud and Agolia and renders it into a user interface.
+The website's goal is to educate users about all the possibilities of Kentico Kontent as a product. The website consumes content from Kentico Kontent and Algolia and renders it into a user interface.
 
 The website relies on the NodeJS platform hosted on Microsoft Azure. Pages are rendered server-side using [Express](https://expressjs.com/) as a server framework and [Pug](https://pugjs.org/api/getting-started.html) as templating language. The back-end, as well as client-side logic, utilizes vanilla JavaScript.
 
@@ -20,22 +20,22 @@ The website targets multiple use cases; therefore, its content is divided into s
 
 ### Homepage
 
-A single page that acts as a signpost for visitors. It lets them navigate to specific pages as per their needs. The homepage consumes content from the `Home` content item in the Kentico Cloud project.
+A single page that acts as a signpost for visitors. It lets them navigate to specific pages as per their needs. The homepage consumes content from the `Home` content item in the Kentico Kontent project.
 
 ## Tutorials
 
-The purpose of this section is to teach visitors how they can achieve their scenarios in Kentico Cloud. The Tutorials section structure is 3 levels or, in a specific case, 4 levels deep. Specific content types in the Kentico Cloud project represent each of the levels:
+The purpose of this section is to teach visitors how they can achieve their scenarios in Kentico Kontent. The Tutorials section structure is 3 levels or, in a specific case, 4 levels deep. Specific content types in the Kentico Kontent project represent each of the levels:
 
-1. [`Scenario`](https://github.com/KenticoDocs/cloud-docs-web/wiki/ContentModels#scenario) - Provides an introductory overview and groups topics.
+1. [`Scenario`](https://github.com/KenticoDocs/kontent-docs-web/wiki/ContentModels#scenario) - Provides an introductory overview and groups topics.
 2. `Topic` - Groups specific articles by common topic.
-3. [`Article`](https://github.com/KenticoDocs/cloud-docs-web/wiki/ContentModels#article)  - Provides multimedia content for tutorials.
+3. [`Article`](https://github.com/KenticoDocs/kontent-docs-web/wiki/ContentModels#article)  - Provides multimedia content for tutorials.
 
 For the 4 level structure:
 
-1. [`Scenario`](https://github.com/KenticoDocs/cloud-docs-web/wiki/ContentModels#scenario) - Provides an introductory overview and groups topics.
+1. [`Scenario`](https://github.com/KenticoDocs/kontent-docs-web/wiki/ContentModels#scenario) - Provides an introductory overview and groups topics.
 2. `Topic` - Groups specific articles by common topic.
 3. `Multiplatform article` - Wraps articles that contain content relevant for a specific technology in tutorials.
-4. [`Article`](https://github.com/KenticoDocs/cloud-docs-web/wiki/ContentModels#article) - Provides multimedia content for a specific technology in tutorials.
+4. [`Article`](https://github.com/KenticoDocs/kontent-docs-web/wiki/ContentModels#article) - Provides multimedia content for a specific technology in tutorials.
 
 ### API reference
 
@@ -43,11 +43,11 @@ A 3rd party solution ensures functionality and hosting for API reference section
 
 ### API changelog
 
-This section provides information on updates in Kentico Cloud APIs. Technically, this section gets rendered the same way as the Tutorials section.
+This section provides information on updates in Kentico Kontent APIs. Technically, this section gets rendered the same way as the Tutorials section.
 
 ### Certification
 
-This section provides information on certifications the visitors can get with Kentico Cloud. Visitors can enrol to a certification exam using a form that integrates an [LMS](https://learn.with.kentico.com/). Technically, this section gets rendered the same way as the Tutorials section. The only exception is that instead of the Scenario content type, the `Certification` content type is used.
+This section provides information on certifications the visitors can get with Kentico Kontent. Visitors can enrol to a certification exam using a form that integrates an [LMS](https://learn.with.kentico.com/). Technically, this section gets rendered the same way as the Tutorials section. The only exception is that instead of the Scenario content type, the `Certification` content type is used.
 
 ## Technical solution
 
@@ -64,14 +64,14 @@ Below you can find a simplified explanation of how the program flows on server-s
     * optionally handles server-side cache
     * handles routing according to the appropriate URL pattern
 3. In a routing file in the `/routes` folder
-    * content gets requested from Kentico Cloud or server-side cache
+    * content gets requested from Kentico Kontent or server-side cache
     * is processed with the use of helpers located in the `/helpers` folder
     * overhands processed content to view to ensure rendering
 4. In a Pug templating file in the `/views` folder, a page gets assembled and sent to the client.
 
 ### What do pages consist of
 
-Besides the main content of a page, the page contains other elements that are usually common for multiple pages. To get these elements, usually, separate requests are made to the Kentico Cloud project and their responses get stored in separate cache keys. These are 
+Besides the main content of a page, the page contains other elements that are usually common for multiple pages. To get these elements, usually, separate requests are made to the Kentico Kontent project and their responses get stored in separate cache keys. These are 
 
 * Main navigation
 * Footer
@@ -81,7 +81,7 @@ Besides the main content of a page, the page contains other elements that are us
 
 ### URL mapping
 
-The website implements a logic to render a URL map that contains a pairing of content items codenames from the Kentico Cloud project and URLs to pages where their content is accessible. The URL map is implemented in the  `/helpers/urlMap.js` file. Its output is stored in the cache key starting with `urlMap_`.
+The website implements a logic to render a URL map that contains a pairing of content items codenames from the Kentico Kontent project and URLs to pages where their content is accessible. The URL map is implemented in the  `/helpers/urlMap.js` file. Its output is stored in the cache key starting with `urlMap_`.
 
 The purpose of the URL map is to evaluate:
 
@@ -93,8 +93,8 @@ The purpose of the URL map is to evaluate:
 
 Client-side caching is ensured by sending the `Cache-Control` header.
 
-The server-side cache stores responses from the Kentico Cloud project as separate cache keys. When a URL is requested, there is a check for the existence of cache keys that store appropriate content to be used for assembling a page. If the cache key is not present, content from the Kentico Cloud project gets requested and the response stored in a cache key. If the cache key is present, its content is used to assemble a page without requesting the Kentico Cloud project.
-Cache invalidation happens based on a webhook sent from the Kentico Cloud project to the `/cache-invalidate` endpoint.
+The server-side cache stores responses from the Kentico Kontent project as separate cache keys. When a URL is requested, there is a check for the existence of cache keys that store appropriate content to be used for assembling a page. If the cache key is not present, content from the Kentico Kontent project gets requested and the response stored in a cache key. If the cache key is present, its content is used to assemble a page without requesting the Kentico Kontent project.
+Cache invalidation happens based on a webhook sent from the Kentico Kontent project to the `/cache-invalidate` endpoint.
 Server-side caching is enabled only for _Master_ environments.
 
 ### Client-side assets
@@ -104,7 +104,7 @@ Javascript and CSS files are intended to get built with the use of the [Prepros]
 
 ## Contributing
 
-In the [Readme file](https://github.com/KenticoDocs/cloud-docs-web/blob/master/README.md), there is information on how to set up the project locally.
+In the [Readme file](https://github.com/KenticoDocs/kontent-docs-web/blob/master/README.md), there is information on how to set up the project locally.
 
 ### Deployment
 

@@ -1,10 +1,10 @@
-# Kentico Cloud Docs - Tutorial Search
+# Kentico Kontent Docs - Tutorial Search
 
 ![status badge](https://img.shields.io/static/v1.svg?label=WIKI%20PAGE%20STATUS&message=IN%20PROGRESS&color=orange&style=popout&logo=github "Wiki page status")
 
 ## Overview
 
-Along with the [Indexing Service](https://github.com/KenticoDocs/cloud-docs-web/wiki/IndexSync), Tutorial Search is a microservice responsible for indexing tutorials of the [Kentico Cloud documentation portal](https://docs.kontent.ai/) on the [Algolia](https://www.algolia.com/) search engine. It responds to events sent by [Dispatcher](https://github.com/KenticoDocs/cloud-docs-web/wiki/Dispatcher), then it fetches content from Kentico Cloud and returns the content in the form of [Algolia-compatible records](https://www.algolia.com/doc/faq/basics/what-is-a-record/). Finally, it stores the records in an [Azure Blob Storage](https://azure.microsoft.com/en-us/services/storage/blobs/), where the following Indexing Service can access them.
+Along with the [Indexing Service](https://github.com/KenticoDocs/kontent-docs-web/wiki/IndexSync), Tutorial Search is a microservice responsible for indexing tutorials of the [Kentico Kontent documentation portal](https://docs.kontent.ai/) on the [Algolia](https://www.algolia.com/) search engine. It responds to events sent by [Dispatcher](https://github.com/KenticoDocs/kontent-docs-web/wiki/Dispatcher), then it fetches content from Kentico Kontent and returns the content in the form of [Algolia-compatible records](https://www.algolia.com/doc/faq/basics/what-is-a-record/). Finally, it stores the records in an [Azure Blob Storage](https://azure.microsoft.com/en-us/services/storage/blobs/), where the following Indexing Service can access them.
 
 <div style="text-align:center"><img src="./images/tutorial-search.png" /></div>
 
@@ -16,19 +16,19 @@ The service has 2 endpoints which differ in the types of triggers:
 
 #### Initialize
 
-HTTP trigger accepting either a `GET` or `POST` request. This endpoint serves as a "restart" button - the index of all tutorials get cleared and then repopulated with current data from Kentico Cloud project.
+HTTP trigger accepting either a `GET` or `POST` request. This endpoint serves as a "restart" button - the index of all tutorials get cleared and then repopulated with current data from Kentico Kontent project.
 
 #### Update
 
-[Event grid trigger](https://docs.microsoft.com/en-us/azure/azure-functions/functions-bindings-event-grid), that is used to consume events published by Dispatcher. This allows the service to react to webhooks from Kentico Cloud project.
+[Event grid trigger](https://docs.microsoft.com/en-us/azure/azure-functions/functions-bindings-event-grid), that is used to consume events published by Dispatcher. This allows the service to react to webhooks from Kentico Kontent project.
 
 ### How it works
 
-In order to understand how the tutorials are split into records, read the [introduction to Algolia](https://github.com/KenticoDocs/cloud-docs-web/wiki/Algolia-integration) beforehand.
+In order to understand how the tutorials are split into records, read the [introduction to Algolia](https://github.com/KenticoDocs/kontent-docs-web/wiki/Algolia-integration) beforehand.
 
 #### Indexed content types
 
-As described on the [Content Models page](https://github.com/KenticoDocs/cloud-docs-web/wiki/ContentModels#tutorials-section), Tutorials consist of multiple content types with text elements that are supposed to be searchable:
+As described on the [Content Models page](https://github.com/KenticoDocs/kontent-docs-web/wiki/ContentModels#tutorials-section), Tutorials consist of multiple content types with text elements that are supposed to be searchable:
 
 * **Article** - *Introduction*, *Content* (Rich Text elements), *Title* (Text element)
 * **Scenario** - *Introduction*, *Content* (Rich Text elements), *Title* (Text element)
@@ -36,7 +36,7 @@ As described on the [Content Models page](https://github.com/KenticoDocs/cloud-d
 * **Callout** - *Content* (Rich Text element)
 * **Code sample** - *Code* (Text element)
 
-On Kentico Cloud, a tutorial can be represented by a single `article` or `scenario` content type. Therefore, these 2 content types will be referred to as *tutorials* or *root items* for the sake of this guide.
+On Kentico Kontent, a tutorial can be represented by a single `article` or `scenario` content type. Therefore, these 2 content types will be referred to as *tutorials* or *root items* for the sake of this guide.
 
 #### Indexable records
 
@@ -44,7 +44,7 @@ On Kentico Cloud, a tutorial can be represented by a single `article` or `scenar
 
 Each content item of one of the indexed content types described above always corresponds to at least one record. Additionally, in order to further improve the search experience, `<h2>` tags within rich text elements of an _article_, _scenario_ and _content chunk_ also act as splitters. The most recently encountered heading for each piece of text is being saved in each record (`heading` attribute), so the web can then redirect the user directly to the anchored heading.
 
-Ideally, there should not be multiple search hits for a single tutorial. This is being accomplished by saving the `codename` of the root item on each record and setting the `codename` as a [*distinct*](https://github.com/KenticoDocs/cloud-docs-web/wiki/Algolia#configuration) attribute.
+Ideally, there should not be multiple search hits for a single tutorial. This is being accomplished by saving the `codename` of the root item on each record and setting the `codename` as a [*distinct*](https://github.com/KenticoDocs/kontent-docs-web/wiki/Algolia#configuration) attribute.
 
 Metadata attributes `codename`, `id` and `section`, are used by Index Sync for index management.
 
@@ -90,20 +90,20 @@ _Article_, _content chunk_ and _code sample_ contain a `platform` taxonomy eleme
 
 ##### (0.) Initialize endpoint start
 
-In order to ensure correctness of all the indexed data, the service has to first call the [clear index HTTP endpoint](https://github.com/KenticoDocs/cloud-docs-web/wiki/IndexSync#http---clear-index) of Index Sync. Then it continues by fetching all the root items from Kentico Cloud project.
+In order to ensure correctness of all the indexed data, the service has to first call the [clear index HTTP endpoint](https://github.com/KenticoDocs/kontent-docs-web/wiki/IndexSync#http---clear-index) of Index Sync. Then it continues by fetching all the root items from Kentico Kontent project.
 
 ##### (0.) Update endpoint start
 
-Being subscribed to an event grid topic, the service reacts to any changes of published content on Kentico Cloud project. The forwarded webhook from Kentico Cloud contains the [following information](https://github.com/KenticoDocs/cloud-docs-web/wiki/Dispatcher#example-output):
+Being subscribed to an event grid topic, the service reacts to any changes of published content on Kentico Kontent project. The forwarded webhook from Kentico Kontent contains the [following information](https://github.com/KenticoDocs/kontent-docs-web/wiki/Dispatcher#example-output):
 
 * _operation_ type (subject)
 * array of affected content items and their _language_, _codename_, and _type_
 
-Unfortunately, when there is a change to some published content item that is being nested in another items, then the webhook specifies only direct "parents" of the changed content item. Therefore, the service has to compute the codenames of all the tutorials that are altered by itself. It fetches all content items from Kentico Cloud project and iteratively traverses them until it finds all the changed root items.
+Unfortunately, when there is a change to some published content item that is being nested in another items, then the webhook specifies only direct "parents" of the changed content item. Therefore, the service has to compute the codenames of all the tutorials that are altered by itself. It fetches all content items from Kentico Kontent project and iteratively traverses them until it finds all the changed root items.
 
-##### 1. Resolving items from Kentico Cloud
+##### 1. Resolving items from Kentico Kontent
 
-The service uses [JavaScript Delivery SDK](https://github.com/Kentico/kentico-cloud-js/tree/master/packages/delivery) for fetching and resolving content from Kentico Cloud. Using the SDK's `RichTextResolver`, it labels nested content items inside tutorials and inserts their text inside the parent's rich text element. Platform elements and possible headings of nested content items are also labelled inside the rich text. As a result, there is only a single string (with content of all the nested items) for each tutorial that will be split into multiple records.
+The service uses [JavaScript Delivery SDK](https://github.com/Kentico/kontent-delivery-sdk-js) for fetching and resolving data from Kentico Kontent. Using the SDK's `RichTextResolver`, it labels nested content items inside tutorials and inserts their text inside the parent's rich text element. Platform elements and possible headings of nested content items are also labelled inside the rich text. As a result, there is only a single string (with content of all the nested items) for each tutorial that will be split into multiple records.
 
 Additionally, the service filters out the root items that are _excluded from search_ according to their _visibility_ element.
 
@@ -120,7 +120,7 @@ Class `ItemRecordsCreator` is responsible for splitting the tutorials into separ
 
 ##### 3. Saving to blob storage
 
-Finally, the service saves the records to a blob storage. It creates a new blob file for each tutorial that will be indexed. Alongside the list of records, the blob contains the tutorial's _codename_ and _id_ as well (necessary in case of an archived root content item in Kentico Cloud). Additionally, the blob also specifies whether the _intialize_ endpoint has been called or not.
+Finally, the service saves the records to a blob storage. It creates a new blob file for each tutorial that will be indexed. Alongside the list of records, the blob contains the tutorial's _codename_ and _id_ as well (necessary in case of an archived root content item in Kentico Kontent). Additionally, the blob also specifies whether the _intialize_ endpoint has been called or not.
 
 #### Example output - blob
 

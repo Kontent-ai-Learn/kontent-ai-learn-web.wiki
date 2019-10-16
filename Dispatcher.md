@@ -72,4 +72,4 @@ After receiving a webhook from Kentico Kontent, the service does the following:
 
 #### Configuration for integration tests
 
-In order to support the [integration tests](https://github.com/Kentico/kontent-docs-integration-tests), the Dispatcher offers a possibility to run all of its subscribed services in a testing configuration (a different set of environment variables). An additional `test=enabled` query parameter will get propagated to the output message.
+In order to support the [integration tests](https://github.com/KenticoDocs/kontent-docs-integration-tests), the Dispatcher offers a possibility to run all of its subscribed services in a testing configuration (a different set of environment variables). An additional `test=enabled` query parameter will get propagated to the output message.

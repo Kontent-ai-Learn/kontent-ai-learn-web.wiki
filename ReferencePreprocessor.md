@@ -1,8 +1,10 @@
 # Kentico Kontent Docs - Reference Preprocessor
 
+![status badge](https://img.shields.io/static/v1.svg?label=WIKI%20PAGE%20STATUS&message=IN%20PROGRESS&color=orange&style=popout&logo=github "Wiki page status")
+
 ## Overview
 
-Reference Preprocessor is a microservice responsible for fetching all the content related to API reference pages on the [documentation portal](https://docs.kontent.ai/), and passing it forward using [Azure Blob Storage](https://azure.microsoft.com/en-us/services/storage/blobs/). It is an Azure function written in Typescript.
+Reference Preprocessor is a microservice responsible for fetching all the content related to API reference pages on the Kentico Kontent [documentation portal](https://docs.kontent.ai/), and passing it forward using [Azure Blob Storage](https://azure.microsoft.com/en-us/services/storage/blobs/). It is an Azure function written in Typescript.
 
 <div style="text-align:center"><img src="./images/reference-preprocessor.png"/></div>
 
@@ -22,32 +24,32 @@ HTTP trigger that accepts `GET` request. Makes the service fetch and process all
 
 #### Update
 
-[Event grid trigger](https://docs.microsoft.com/en-us/azure/azure-functions/functions-bindings-event-grid) similar to the [Tutorial Search's update endpoint](https://github.com/KenticoDocs/cloud-docs-web/wiki/TutorialSearch#update). This trigger allows the service to react to webhooks from Kentico Cloud project, which are being distributed via Dispatcher.
+[Event grid trigger](https://docs.microsoft.com/en-us/azure/azure-functions/functions-bindings-event-grid) similar to the [Tutorial Search's update endpoint](https://github.com/KenticoDocs/kontent-docs-web/wiki/TutorialSearch#update). This trigger allows the service to react to webhooks from Kentico Kontent project, which are being distributed via Dispatcher.
 
 #### Query parameters
 
-* *isTest* - optional, see [Configuration for integration tests](https://github.com/KenticoDocs/cloud-docs-web/wiki/Dispatcher#configuration-for-integration-tests)
+* *isTest* - optional, see [Configuration for integration tests](https://github.com/KenticoDocs/kontent-docs-web/wiki/Dispatcher#configuration-for-integration-tests)
 
 ### How it works
 
 #### API Reference models
 
-The content of API reference pages on the documentation portal is modelled in Kentico Cloud. The models are created to mirror (to a certain extent) the way that the [OpenAPI specification version 3](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.2.md#openapi-specification) describes REST APIs.
+The content of API reference pages on the documentation portal is modelled in Kentico Kontent. The models are created to mirror (to a certain extent) the way that the [OpenAPI specification version 3](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.2.md#openapi-specification) describes REST APIs.
 
-The `shared/models` folder contains all the content types from Kentico Cloud that are related to the API Reference model. Items of _API specification_ content type act as _roots_ in which all the data related to a single API reference page is linked.
+The `shared/models` folder contains all the content types from Kentico Kontent that are related to the API Reference model. Items of _API specification_ content type act as _roots_ in which all the data related to a single API reference page is linked.
 
 #### (0.) Initialize/preview endpoints start
 
-The relevant data is fetched from Kentico Cloud using either the [Secured Delivery API](https://docs.kontent.ai/tutorials/develop-apps/get-content/securing-public-access) or the [Preview API](https://docs.kontent.ai/reference/delivery-api#section/Production-vs.-Preview). In this case, each _API specification_ item and all of its children/linked items get fetched.
+The relevant data is fetched from Kentico Kontent using either the [Secured Delivery API](https://docs.kontent.ai/tutorials/develop-apps/get-content/securing-public-access) or the [Preview API](https://docs.kontent.ai/reference/delivery-api#section/Production-vs.-Preview). In this case, each _API specification_ item and all of its children/linked items get fetched.
 
 #### (0.) Update endpoint start
 
-Being subscribed to an event grid topic, the service reacts to any changes of published content on Kentico Cloud project. The forwarded webhook from Kentico Cloud contains the [following information](https://github.com/KenticoDocs/cloud-docs-web/wiki/Dispatcher#example-output):
+Being subscribed to an event grid topic, the service reacts to any changes of published content on Kentico Kontent project. The forwarded webhook from Kentico Kontent contains the [following information](https://github.com/KenticoDocs/kontent-docs-web/wiki/Dispatcher#example-output):
 
 * _operation_ type (subject)
 * array of affected content items and their _language_, _codename_, and _type_
 
-Unfortunately, when there is a change to some published content item that is being nested in another items, then the webhook specifies only direct "parents" of the changed content item. Therefore, the service has to compute the codenames of all the root API specification_ items that are altered by itself. It fetches all content items from Kentico Cloud project and iteratively traverses them until it finds all the changed root items.
+Unfortunately, when there is a change to some published content item that is being nested in another items, then the webhook specifies only direct "parents" of the changed content item. Therefore, the service has to compute the codenames of all the root API specification_ items that are altered by itself. It fetches all content items from Kentico Kontent project and iteratively traverses them until it finds all the changed root items.
 
 #### 1. Data processing
 
