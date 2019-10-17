@@ -1,7 +1,5 @@
 # Kentico Kontent Docs - Reference Preprocessor
 
-![status badge](https://img.shields.io/static/v1.svg?label=WIKI%20PAGE%20STATUS&message=IN%20PROGRESS&color=orange&style=popout&logo=github "Wiki page status")
-
 ## Overview
 
 Reference Preprocessor is a microservice responsible for fetching all the content related to API reference pages on the Kentico Kontent [documentation portal](https://docs.kontent.ai/), and passing it forward using [Azure Blob Storage](https://azure.microsoft.com/en-us/services/storage/blobs/). It is an Azure function written in Typescript.
@@ -14,17 +12,21 @@ The service is accessible by its 3 Azure function endpoints.
 
 ### Triggers
 
-#### Initialize
+#### HTTP - Initialize
 
-HTTP trigger that accepts `GET` request. Makes the service fetch and process all the published content related to API Reference.
+HTTP trigger that accepts `GET` request. It has 2 query parameters: `codename` and `isTest`. The optional `isTest` parameter is included in the query with value `enabled` when the function is supposed to run with test configuration, which is used for the integration tests. Required parameter `codename` is used to specify the codename of some API Reference's root item. 
 
-#### Preview
+This endpoint serves for "on demand" processing of a particular API Specification.
 
-HTTP trigger that accepts `GET` request. Makes the service fetch and process all preview content related to API Reference.
+#### Event Grid - Get
 
-#### Update
+[Event grid trigger](https://docs.microsoft.com/en-us/azure/azure-functions/functions-bindings-event-grid) that serves as an endpoint for cases when [Blob Provider](https://github.com/KenticoDocs/kontent-docs-web/wiki/BlobProvider) requests an API reference page - for example, preview of API reference on web.
+
+#### Event Grid - Update
 
 [Event grid trigger](https://docs.microsoft.com/en-us/azure/azure-functions/functions-bindings-event-grid) similar to the [Tutorial Search's update endpoint](https://github.com/KenticoDocs/kontent-docs-web/wiki/TutorialSearch#update). This trigger allows the service to react to webhooks from Kentico Kontent project, which are being distributed via Dispatcher.
+
+This endpoint covers the scenario of some API reference being updated - as a reaction to some webhook from Kentico Kontent, this service not only preprocesses the relevant API reference data, but also triggers the BlobProvider's [ReferenceUpdateStarter](https://github.com/KenticoDocs/kontent-docs-web/wiki/BlobProvider#referenceupdatestarter) function. 
 
 #### Query parameters
 
@@ -72,10 +74,23 @@ Starting with some _API specification_ root item, the service's `getProcessedDat
 
 Finally, the service saves the processed data to an Azure Blob Storage - Each _API specification_ and its linked/child items are stored in a separate blob, which is named by the codename of the root item (with `-preview` suffix in case of preview endpoint).
 
-### Example blob
+#### Sorting of Code Samples
+
+When the service processes Code Sample items, it sorts them in order to stay consistent with the Website. The order of items is specified in a special content item within Kentico Content - of type `platform_picker`. The service thus needs to fetch the item from KK and use it while processing Code Samples.
+
+#### Handling the infinite recursion
+
+Some schema items within the API Reference model can be inserted in themselves, which creates a data model that contains infinite recursions. This service has to deal with that: It saves a global map named `codenamesMap`, which contains a `ProcessedSchemaCodenames` class for each processed root item's codename (in order to not have multiple instances of the service influence each other).
+
+Within the `ProcessedSchemaCodenames` class, the service remembers which schemas are being processed, or have already been processed. Therefore, if it encounters a schema that has already been processed, it can omit processing it again.
+
+### Example output blob
 
 ```javascript
 {
+  "operation": "PREVIEW",
+  "zapiSpecificationCodename": "recommendation_api",
+  "zapiSpecificationId": "<GUID>",
   "items": {
     "recommended_items": {
       "contentType": "zapi__category",
@@ -128,9 +143,7 @@ Finally, the service saves the processed data to an Azure Blob Storage - Each _A
       "url": "recommendation-api",
       "version": "1"
     }
-  },
-  "operation": "PREVIEW",
-  "zapiSpecificationCodename": "recommendation_api"
+  }
 }
 ```
 
