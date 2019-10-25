@@ -41,7 +41,7 @@ Notable elements:
 
 ## API Reference Section
 
-to be added
+Multiple different content types are a part of this section. In general, they vaguely mirror the [OpenAPI specification version 3](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.2.md#openapi-specification).
 
 ## Shared Models
 
