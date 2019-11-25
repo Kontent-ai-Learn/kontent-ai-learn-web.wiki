@@ -1,7 +1,5 @@
 # Kentico Kontent Docs - Notifier
 
-![status badge](https://img.shields.io/static/v1.svg?label=WIKI%20PAGE%20STATUS&message=IN%20PROGRESS&color=orange&style=popout&logo=github "Wiki page status")
-
 ## Overview
 
 Notifier is a microservice responsible for sending notifications to the defined Microsoft Teams channels.  It is used by other services of Kentico Kontent Docs (e.g [Publisher](https://github.com/KenticoDocs/kontent-docs-publisher) and [Samples Manager](https://github.com/KenticoDocs/kontent-docs-samples-manager)) for notifying about successful or failed run of caller microservice. 

@@ -1,7 +1,5 @@
 # Kentico Kontent Documentation Wiki
 
-![status badge](https://img.shields.io/static/v1.svg?label=WIKI%20PAGE%20STATUS&message=IN%20PROGRESS&color=orange&style=popout&logo=github "Wiki page status")
-
 [Kentico Kontent Documentation portal](https://docs.kontent.ai/) is a website that describes [Kentico Kontent](https://app.kontent.ai/) and provides tutorials for its users. The portal uses Kentico Kontent as a source of its [data](https://github.com/KenticoDocs/kontent-docs-web/wiki/ContentModels).
 
 The portal website is server-side rendered and built using NodeJS and its [Express framework](https://expressjs.com/). The content of the website is stored in Kentico Kontent itself. Additionally, the website is also supported by a backend that provides:

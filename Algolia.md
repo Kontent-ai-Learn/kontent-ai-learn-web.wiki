@@ -1,7 +1,5 @@
 # Kentico Kontent Docs - Algolia Integration
 
-![status badge](https://img.shields.io/static/v1.svg?label=WIKI%20PAGE%20STATUS&message=IN%20PROGRESS&color=orange&style=popout&logo=github "Wiki page status")
-
 ## Overview
 
 The portal uses [Algolia](https://www.algolia.com/)'s search as a service solution for its search functionality. When a user searches for a term on the portal, the website communicates directly with Algolia.

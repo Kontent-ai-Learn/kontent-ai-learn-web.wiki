@@ -1,7 +1,5 @@
 # Kentico Kontent Docs - GitHub Reader
 
-![status badge](https://img.shields.io/static/v1.svg?label=WIKI%20PAGE%20STATUS&message=IN%20PROGRESS&color=orange&style=popout&logo=github "Wiki page status")
-
 ## Overview
 
 GitHub Reader is a microservice responsible for processing code samples stored in GitHub which are displayed on the [Kentico Kontent Docs website](https://docs.kontent.ai). The service reacts upon webhooks from GitHub when a code sample is added/modified/removed from the [Kentico Kontent Documentation - Code Samples](https://github.com/KenticoDocs/kontent-docs-samples) repository. The main responsibility of the service is to extract the samples from GitHub files and store them in the [Azure Blob storage](https://azure.microsoft.com/en-us/services/storage/blobs/) so they can be processed by another service - Code Samples Manager, which sends the [code samples to Kentico Kontent](https://github.com/KenticoDocs/kontent-docs-web/wiki/ContentModels#code-samples).

@@ -1,7 +1,5 @@
 # Kentico Kontent Docs - Website
 
-![status badge](https://img.shields.io/static/v1.svg?label=WIKI%20PAGE%20STATUS&message=IN%20PROGRESS&color=orange&style=popout&logo=github "Wiki page status")
-
 ## Overview
 
 The website's goal is to educate users about all the possibilities of Kentico Kontent as a product. The website consumes content from Kentico Kontent and Algolia and renders it into a user interface.

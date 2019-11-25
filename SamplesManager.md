@@ -1,7 +1,5 @@
 # Kentico Kontent Docs - Samples Manager
 
-![status badge](https://img.shields.io/static/v1.svg?label=WIKI%20PAGE%20STATUS&message=IN%20PROGRESS&color=orange&style=popout&logo=github "Wiki page status")
-
 ## Overview
 
 Samples Manager is a microservice responsible for storing content items (Code sample or Code samples items) to [Kentico Kontent](https://app.kontent.ai). The service is written in Javascript as an Azure Durable function with an [EventGrid trigger](https://docs.microsoft.com/en-us/azure/azure-functions/functions-bindings-event-grid).
