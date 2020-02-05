@@ -98,7 +98,7 @@ Server-side caching is enabled only for _Master_ environments.
 ### Client-side assets
 
 Files intended to be used on the client side (images, stylesheets and Javascript files) are stored in the `/public` folder.
-Javascript and CSS files are intended to get built with the use of the [Prepros](https://prepros.io/) utility.
+Javascript and CSS files are intended to get built with the use of the [Prepros v7.x.x](https://prepros.io/) utility.
 
 ## Contributing
 
