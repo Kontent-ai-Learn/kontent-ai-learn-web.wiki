@@ -120,7 +120,8 @@ Prepros is a utility that ensures build process over Javascript and LESS files i
 
 1. Download, install and open [Prepros](https://prepros.io/).
 2. Add the project folder in Prepros by clicking the `+` icon in the bottom left corner of its window.
-3. That should be it. Prepros automatically handles the `prepros-6.config` file in the project root and builds files as intended. In case you need the live reload feature, open the website on the following URL: [http://localhost:7905](http://localhost:7905)
+3. That should be it. Prepros automatically handles the `prepros.config` file in the project root and builds files as intended.
+4. The site should be available on http://localhost:3000.
 
 To add/remove LESS files in the final build, in the `/public/css/src` folder there are files that contain includes.
 The same applies to Javascript files, whereas the folder is `/public/js/src`.
